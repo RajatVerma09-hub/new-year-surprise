@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- START OVERLAY -->
+    <div id="startOverlay">
+        <button id="startBtn">
+            💖 Begin the Surprise
+            <span class="btn-sub">tap once</span>
+        </button>
+    </div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop>
+        <source src="{{ url_for('static', filename='music/bg.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <!-- SECTION 1: WELCOME + NAME -->
+    <section class="section welcome">
+        <h1>✨ New Year Surprise ✨</h1>
+        <p>{{ data.intro_line }}</p>
+
+        <h2 style="margin-top:25px;">Dear</h2>
+        <h1 class="highlight">{{ data.name }}</h1>
+
+        <p style="margin-top:15px; opacity:0.85;">
+            My most favourite <b>choti pyali behen</b> 💕
+        </p>
+
+        <span class="scroll-hint">⬇ Swipe</span>
+    </section>
+
+    <!-- SECTION 2: SISTER PHOTOS -->
+    <section class="section photos">
+        <h2>My most lovable & most beautiful sister 💖</h2>
+        <p style="opacity:0.85; margin-bottom:20px;">
+            Straight from Bengal — our very own <b>Bengalan</b> 😌✨  
+            (also secretly a black-magic expert 🖤🔮, but only cute magic)
+        </p>
+
+        <div class="photo-container">
+            <img src="{{ url_for('static', filename='images/sister1.jpg') }}">
+            <img src="{{ url_for('static', filename='images/sister2.jpg') }}">
+            <img src="{{ url_for('static', filename='images/sister3.jpg') }}">
+        </div>
+    </section>
+
+    <!-- SECTION 3: DIGITAL ART -->
+    <section class="section photos">
+        <h2>Thank you for your digital magic 🎨✨</h2>
+        <p style="opacity:0.85; margin-bottom:20px;">
+            When my choti pyali behen creates art,  
+            it feels like black magic that touches the heart 😌🖤
+        </p>
+
+        <div class="photo-container">
+            <img src="{{ url_for('static', filename='images/art1.jpg') }}">
+            <img src="{{ url_for('static', filename='images/art2.jpg') }}">
+            <img src="{{ url_for('static', filename='images/art3.jpg') }}">
+        </div>
+    </section>
+
+    <!-- SECTION 4: MESSAGE + WISHES -->
+    <section class="section message">
+        <h2>From My Heart 💖</h2>
+        <p>
+            {{ data.message }}  
+            <br><br>
+            Being your elder brother is something I quietly feel proud of.
+            You are younger, but you carry such warmth, creativity, and innocence.
+        </p>
+
+        <ul class="wishes" style="margin-top:30px;">
+            {% for wish in data.wishes %}
+                <li>{{ wish }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <!-- SECTION 5: FINAL -->
+    <section class="section final">
+        <h1>🎆 Happy New Year {{ data.year }} 🎆</h1>
+
+        <p style="margin-top:20px;">
+            Always stay smiling, my choti pyali behen 💕  
+            This year, and every year after.
+        </p>
+
+        <!-- NEW LINE ADDED HERE -->
+        <p style="margin-top:18px; font-style: italic; opacity:0.9;">
+            Keep blessing us with your little black magic —  
+            the kind that turns love into art and moments into memories 🖤✨
+        </p>
+
+        <h2 style="margin-top:40px;">
+            💖 Coded by <b>Rajat</b>
+        </h2>
+        <p style="opacity:0.85;">
+            with lots of love — only for you and wishes 💗
+        </p>
+    </section>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></cript>
+
+    <!-- START BUTTON LOGIC -->
+    <script>
+        const startOverlay = document.getElementById("startOverlay");
+        const startBtn = document.getElementById("startBtn");
+        const music = document.getElementById("bgMusic");
+
+        startBtn.addEventListener("click", () => {
+            music.play();
+            startOverlay.style.opacity = "0";
+            setTimeout(() => {
+                startOverlay.style.display = "none";
+            }, 400);
+        });
+    </script>
+
+</body>
+</html>
