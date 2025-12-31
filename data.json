@@ -1,0 +1,35 @@
+{
+  "name": "Shabnam",
+  "year": "2026",
+
+  "intro_line": "Some bonds are made in unexpected ways 💗",
+
+  "message": "You are not just my sister, you are someone who brings warmth, laughter, and magic into my life. Every moment connected with you feels special.",
+
+  "sister_section": {
+    "title": "My most lovable & most beautiful sister 💕",
+    "fun_line": "Straight from Bengal — our very own Bengalan 😌✨ (also secretly a black-magic expert 🖤🔮)",
+    "photos": [
+      "sister1.jpg",
+      "sister2.jpg",
+      "sister3.jpg"
+    ]
+  },
+
+  "art_section": {
+    "title": "Thank you for your digital magic 🎨✨",
+    "fun_line": "Proof that her black magic actually works — just look at these 😌🖤",
+    "artworks": [
+      "art1.jpg",
+      "art2.jpg",
+      "art3.jpg"
+    ]
+  },
+
+  "wishes": [
+    "Happiness that never fades 💕",
+    "Success in everything you touch ✨",
+    "More art, more magic 🎨🔮",
+    "Smiles every single day 😊"
+  ]
+}
